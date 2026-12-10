@@ -28,7 +28,12 @@ target 'StripeIdentityExample' do
       # :ccache_enabled => true
     )
 
-    # Payments 0.85 also needs its transitive dynamic SPM modules on Swift's
+    # StripeIdentity links MediaPipe, which ships arm64-only simulator slices.
+    installer.pods_project.build_configurations.each do |configuration|
+      configuration.build_settings['EXCLUDED_ARCHS[sdk=iphonesimulator*]'] = 'x86_64'
+    end
+
+    # Payments also needs its transitive dynamic SPM modules on Swift's
     # explicit dependency scan path. Identity supplies these in its podspec.
     installer.pods_project.targets.each do |pod_target|
       next unless pod_target.name == 'stripe-react-native'

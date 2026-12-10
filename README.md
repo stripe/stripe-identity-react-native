@@ -26,7 +26,7 @@ The SDK uses TypeScript features available in Babel version `7.9.0` and above.
 Alternatively use the `plugin-transform-typescript` plugin in your project.
 
 #### Android
-- Compatible with Android 6.0 (API level 23) and above.
+- Compatible with Android 7.0 (API level 24) and above. Your `compileSdkVersion` must be 37 or higher.
 - Stripe Identity requires the hosting activity to use material theme. To enable material theme:
   - Open your project's `app/src/main/AndroidManifest.xml`.
   - Make sure the `android:theme` applied to the `application` is a child of one of the material themes(e.g `Theme.MaterialComponents.DayNight`).
@@ -34,7 +34,8 @@ Alternatively use the `plugin-transform-typescript` plugin in your project.
 
 #### iOS
 
-- Requires React Native 0.75 or later, CocoaPods 1.13 or later, and iOS 15.0 or later. Use an Apple-supported Xcode version with Swift 6.1 or later that also meets your React Native version's requirements, and a higher deployment target if React Native requires one.
+- Requires React Native 0.75 or later, CocoaPods 1.13 or later, iOS 15.0 or later, and Xcode 26.4 or later. Use an Xcode version that also meets your React Native version's requirements, and a higher deployment target if React Native requires one.
+- Simulator builds must be arm64 only, because Stripe Identity's MediaPipe dependency has no x86_64 simulator slice. If your simulator build includes x86_64, set `EXCLUDED_ARCHS[sdk=iphonesimulator*]` to `x86_64` for your app and pod targets.
 - The React Native bridge is installed through CocoaPods; the Stripe iOS SDK is resolved through Swift Package Manager (SPM). Payments is not required to use Identity.
 - Add dynamic frameworks to your app's `ios/Podfile`:
 
@@ -71,7 +72,7 @@ Alternatively use the `plugin-transform-typescript` plugin in your project.
 
 Remove `$StripeDisableSPM = true` from your Podfile and the Payments Expo plugin's `disableSPM` option, if present. Stripe iOS no longer supports CocoaPods resolution. Enable dynamic frameworks as shown above, reinstall pods, and make a clean native build to remove previously compiled Stripe pods.
 
-When using both `@stripe/stripe-identity-react-native` and `@stripe/stripe-react-native`, use releases that pin the same Stripe iOS SDK version. This version and Payments **0.85.1** both pin **26.16.1**, as used in the checked-in example. Both bridges share one Swift package and its common Stripe modules. Conflicting versions fail installation with instructions to align the two packages. Identity-only apps do not need Payments installed.
+When using both `@stripe/stripe-identity-react-native` and `@stripe/stripe-react-native`, use releases that pin the same Stripe iOS SDK version. This version and Payments **0.87.0** both pin **27.0.0**, as used in the checked-in example. Both bridges share one Swift package and its common Stripe modules. Conflicting versions fail installation with instructions to align the two packages. Identity-only apps do not need Payments installed.
 
 If the app fails at launch with `dyld: Library not loaded: @rpath/Stripe….framework`, rerun `pod install` and verify the app target has a `[stripe-identity-react-native] Embed SPM Frameworks` build phase. That phase embeds and signs dynamically linked Stripe frameworks for normal builds and archives.
 
