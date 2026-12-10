@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@stripe/stripe-identity-react-native": "link:../",
-    "@stripe/stripe-react-native": "0.85.1",
+    "@stripe/stripe-react-native": "0.87.0",
     "react": "19.3.1",
     "react-native": "0.88.1",
     "react-native-dropdown-select-list": "^2.0.5",

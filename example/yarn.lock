@@ -2008,10 +2008,10 @@
 "@stripe/stripe-identity-react-native@link:..":
   version "0.10.0"
 
-"@stripe/stripe-react-native@0.85.1":
-  version "0.85.1"
-  resolved "https://registry.yarnpkg.com/@stripe/stripe-react-native/-/stripe-react-native-0.85.1.tgz#7f66146a8e7d1011f196aba39de89ebd6eb7caa7"
-  integrity sha512-5ucJjce45vccQ8cnt+lsZ1KW2GAcRfsW/nRuaI4HjbjWc/GNDwqOLwCwETkFW1L9Il4R2lkQUGKa4ExZVaU8Xw==
+"@stripe/stripe-react-native@0.87.0":
+  version "0.87.0"
+  resolved "https://registry.yarnpkg.com/@stripe/stripe-react-native/-/stripe-react-native-0.87.0.tgz#77dc72e9c9ab4830d426e522dab5725ea7ffc214"
+  integrity sha512-YOEyMGygSLbJISDtWJ36iVDdsAc+V+yauMikq6TmtRmTq2+1B86iuSi1GnjaRizAYxSplDwR/PM93jSr5oQzxQ==
 
 "@types/babel__core@^7.1.14", "@types/babel__core@^7.20.5":
   version "7.20.5"

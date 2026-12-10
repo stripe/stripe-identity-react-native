@@ -3,6 +3,10 @@
 ### Changed
 
 - Updated Stripe iOS to 26.16.1 and Stripe Android to 23.26.0, aligned with Payments 0.85.1 in the example app.
+- Updated Stripe iOS to 27.0.0 and Stripe Android to 24.1.0, aligned with Payments 0.87.0 in the example app.
+- iOS: Requires Xcode 26.4 or later. `pod install` now enables the `Identity` package trait on the Stripe iOS Swift package, which StripeIdentity requires as of Stripe iOS 27.0.0.
+- iOS: Simulator builds must be arm64 only. With the `Identity` trait, StripeIdentity links MediaPipe, which has no x86_64 simulator slice.
+- Android: `minSdkVersion` is now 24 (previously 23) and `compileSdkVersion` must be 37 or higher (previously 36).
 
 # [v0.10.0](https://github.com/stripe/stripe-identity-react-native/releases/tag/v0.10.0) - 04 Nov 2026
 

@@ -1838,7 +1838,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - stripe-react-native (0.85.1):
+  - stripe-react-native (0.87.0):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -1860,10 +1860,10 @@ PODS:
     - ReactCodegen
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
-    - stripe-react-native/Core (= 0.85.1)
-    - stripe-react-native/NewArch (= 0.85.1)
+    - stripe-react-native/Core (= 0.87.0)
+    - stripe-react-native/NewArch (= 0.87.0)
     - Yoga
-  - stripe-react-native/Core (0.85.1):
+  - stripe-react-native/Core (0.87.0):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -1886,7 +1886,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - stripe-react-native/NewArch (0.85.1):
+  - stripe-react-native/NewArch (0.87.0):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -2273,9 +2273,9 @@ SPEC CHECKSUMS:
   ReactNativeDependencies: a5164c3ebbe90d992022b5d9cbabbf770a6d7d05
   SocketRocket: 37aec555668fb852ec12e3c0de59a86ca58f0871
   stripe-identity-react-native: b29b8a5a0f385073bb2e43304b5ff3199b3e2af2
-  stripe-react-native: 07533f75c9f28bd7debe185d5b8fd92087b518b5
+  stripe-react-native: cc9fb83727c279c8025624d6b806fb552ee20bf8
   Yoga: d1c536142c5ff8ec8cd856ab2a7c227a1d875c8e
 
-PODFILE CHECKSUM: b7a8ff3eca74bb4fa1cdd71dbf52a4fb4b4f43f2
+PODFILE CHECKSUM: c2bb8f9db2f54bc443dceccd0dcec994c3d023fd
 
 COCOAPODS: 1.17.0
