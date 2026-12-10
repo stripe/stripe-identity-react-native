@@ -2,12 +2,21 @@
   "originHash" : "f99d8b94579b2785102505488ffe0fc921aa4ee08862bf5ceecbd88e28c02db9",
   "pins" : [
     {
+      "identity" : "identity-ios-mediapipe",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/stripe/identity-ios-mediapipe",
+      "state" : {
+        "revision" : "66147f847d308460cb4827fc1f05fa99fc201836",
+        "version" : "1.0.0"
+      }
+    },
+    {
       "identity" : "stripe-ios-spm",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/stripe/stripe-ios-spm.git",
       "state" : {
-        "revision" : "c04f16dcf52a4853ebf84baee4b17ed2af2fc323",
-        "version" : "26.16.1"
+        "revision" : "99c3712681ea9710df768b627ff44c0bd5390f6a",
+        "version" : "27.0.0"
       }
     }
   ],

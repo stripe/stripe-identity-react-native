@@ -40,7 +40,7 @@ if ENV['STRIPE_IDENTITY_SPM_HOOK_ORDER'] == 'identity-first'
 end
 
 class StripeIdentitySPMTest < Minitest::Test
-  VERSION = '26.16.1'.freeze
+  VERSION = '27.0.0'.freeze
   PodTarget = Struct.new(:pod_name, :label, :linkage) do
     def build_as_dynamic_framework?; linkage == :dynamic_framework; end
     def build_as_framework?; [:dynamic_framework, :static_framework].include?(linkage); end
@@ -94,6 +94,16 @@ class StripeIdentitySPMTest < Minitest::Test
     assert_equal({ 'kind' => 'exactVersion', 'version' => VERSION }, package.requirement.transform_keys(&:to_s))
     assert_equal ['StripeIdentity'], identity_target.package_product_dependencies.map(&:product_name)
     assert_same package, identity_target.package_product_dependencies.first.package
+    assert_equal ['Identity'], package.traits
+  end
+
+  def test_identity_trait_is_saved_in_the_format_xcode_reads
+    activate_identity
+    apply_spm
+    @project.save
+    assert_match(/traits = \(\s*Identity,\s*\);/, File.read(File.join(@project.path, 'project.pbxproj')))
+    reopened = Xcodeproj::Project.open(@project.path)
+    assert_equal ['Identity'], reopened.root_object.package_references.first.traits
   end
 
   def test_standalone_pod_xcconfig_exposes_transitive_package_frameworks
@@ -127,6 +137,7 @@ class StripeIdentitySPMTest < Minitest::Test
     products = identity_target.package_product_dependencies
     assert_equal ['StripeIdentity'], products.map(&:product_name)
     assert_same @project.root_object.package_references.first, products.first.package
+    assert_equal ['Identity'], @project.root_object.package_references.first.traits
   end
 
   def test_cached_version_upgrade_deduplicates_identity_without_removing_another_targets_product
@@ -158,6 +169,7 @@ class StripeIdentitySPMTest < Minitest::Test
       assert_same identity_package, payments_target.package_product_dependencies.first.package
       assert_equal ['StripeIdentity'], identity_target.package_product_dependencies.map(&:product_name)
       assert_equal ['Stripe'], payments_target.package_product_dependencies.map(&:product_name)
+      assert_equal ['Identity'], identity_package.traits, order.to_s
     end
   end
 
@@ -440,6 +452,7 @@ class StripeIdentitySPMTest < Minitest::Test
       assert_equal :post_integrate_result, installer.send(:run_podfile_post_integrate_hooks)
       assert_equal ['StripeIdentity'], identity_target.package_product_dependencies.map(&:product_name)
       assert_equal 1, @project.root_object.package_references.length
+      assert_equal ['Identity'], @project.root_object.package_references.first.traits
       assert_includes app.shell_script_build_phases.map(&:name), StripeIdentitySPM::EMBED_PHASE_NAME
       assert_includes app.shell_script_build_phases.map(&:name), StripeSPM::EMBED_PHASE_NAME
       # Reloading the helper must not wrap its wrappers and recurse.
