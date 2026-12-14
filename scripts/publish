@@ -127,6 +127,9 @@ yarn -s run test
 echo "Bumping package.json $RELEASE_TYPE version and tagging commit"
 yarn -s version --$RELEASE_TYPE
 
+echo "Checking packaged files"
+( tmp=$(mktemp -d) && trap 'rm -rf "$tmp"' EXIT && yarn --ignore-scripts pack --filename "$tmp/check.tgz" && tar -tzf "$tmp/check.tgz" | awk '/^package\/example(\/|$)|\/(xcuserdata|project\.xcworkspace|\.gradle|\.cxx|build)(\/|$)/ {print "Unexpected package path: " $0; bad=1} {seen[$0]=1} END {exit (bad || !seen["package/lib/commonjs/index.js"] || !seen["package/lib/module/index.js"] || !seen["package/lib/typescript/index.d.ts"])}' ) || { echo "Package check failed: see unexpected paths above or check for missing lib entry points." >&2; exit 1; }
+
 echo "Publishing release"
 yarn -s --ignore-scripts publish --non-interactive --access=public
 
