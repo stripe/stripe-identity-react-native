@@ -11,31 +11,31 @@
     "typescript": "tsc --noEmit"
   },
   "dependencies": {
-    "@stripe/stripe-identity-react-native": "link:../",
+    "@stripe/stripe-identity-react-native": "link:..",
     "@stripe/stripe-react-native": "0.87.0",
     "react": "19.3.1",
-    "react-native": "0.88.1",
+    "react-native": "0.88.2",
     "react-native-dropdown-select-list": "^2.0.5",
     "react-native-radio-buttons-group": "^3.1.0",
     "react-native-safe-area-context": "^5.11.1"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.13",
-    "@babel/preset-env": "^7.29.14",
-    "@babel/runtime": "^7.29.14",
+    "@babel/core": "^7.29.19",
+    "@babel/preset-env": "^7.29.17",
+    "@babel/runtime": "^7.29.19",
     "@react-native-community/cli": "^20.2.0",
     "@react-native-community/cli-platform-android": "^20.2.0",
     "@react-native-community/cli-platform-ios": "^20.2.0",
-    "@react-native/babel-preset": "0.88.1",
-    "@react-native/eslint-config": "0.88.1",
-    "@react-native/jest-preset": "0.88.1",
-    "@react-native/metro-config": "0.88.1",
-    "@react-native/typescript-config": "0.88.1",
+    "@react-native/babel-preset": "0.88.2",
+    "@react-native/eslint-config": "0.88.2",
+    "@react-native/jest-preset": "0.88.2",
+    "@react-native/metro-config": "0.88.2",
+    "@react-native/typescript-config": "0.88.2",
     "@types/jest": "^30.0.0",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.4",
     "eslint": "^9.39.5",
     "jest": "^30.5.2",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.3",
     "typescript": "^6.0.3"
   },
   "engines": {
@@ -43,11 +43,13 @@
   },
   "packageManager": "yarn@1.22.22",
   "resolutions": {
-    "**/@typescript-eslint/typescript-estree/minimatch": "11.0.8",
-    "**/@jest/reporters/glob": "14.0.6",
-    "**/jest-config/glob": "14.0.6",
-    "**/jest-runtime/glob": "14.0.6",
-    "jest/**/test-exclude/glob": "14.0.6",
-    "jest/**/test-exclude/minimatch": "11.0.8"
+    "**/@typescript-eslint/typescript-estree/minimatch": "11.0.13",
+    "**/@jest/reporters/glob": "14.0.9",
+    "**/jest-config/glob": "14.0.9",
+    "**/jest-runtime/glob": "14.0.9",
+    "jest/**/test-exclude/glob": "14.0.9",
+    "jest/**/test-exclude/minimatch": "11.0.13",
+    "**/babel-plugin-istanbul/test-exclude/glob": "14.0.9",
+    "**/babel-plugin-istanbul": "8.0.0"
   }
 }
