@@ -1,13 +1,13 @@
 version: 2.1
 
 orbs:
-  node: circleci/node@7.2.1
+  node: circleci/node@7.3.0
   android: circleci/android@3.2.0
 
 executors:
   javascript:
     docker:
-      - image: cimg/node:24.22.2
+      - image: cimg/node:24.24.0
 
 commands:
   install_dependencies:
@@ -63,7 +63,7 @@ jobs:
     steps:
       - checkout
       - node/install:
-          node-version: '24.22.2'
+          node-version: '24.24.0'
           install-yarn: true
           yarn-version: '1.22.22'
       - install_dependencies
@@ -98,7 +98,7 @@ jobs:
     steps:
       - checkout
       - node/install:
-          node-version: '24.22.2'
+          node-version: '24.24.0'
           install-yarn: true
           yarn-version: '1.22.22'
       - android/change_java_version:
