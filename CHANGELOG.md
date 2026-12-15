@@ -1,5 +1,7 @@
 # [Unreleased]
 
+# [v0.11.0](https://github.com/stripe/stripe-identity-react-native/releases/tag/v0.11.0) - 15 Dec 2026
+
 ### Changed
 
 - Updated Stripe iOS to 27.0.0 and Stripe Android to 24.1.0, aligned with Payments 0.87.0 in the example app.
