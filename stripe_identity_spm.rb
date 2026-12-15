@@ -8,6 +8,9 @@ module StripeIdentitySPM
   PACKAGE_URL = 'https://github.com/stripe/stripe-ios-spm.git'.freeze
   BRANCH_OVERRIDE_PACKAGE_URL = 'https://github.com/stripe/stripe-ios.git'.freeze
   PRODUCTS = %w[StripeIdentity].freeze
+  # Since stripe-ios 27.0.0, StripeIdentity fails to compile unless the package
+  # reference enables this trait.
+  PACKAGE_TRAIT = 'Identity'.freeze
   MINIMUM_COCOAPODS_VERSION = '1.13'.freeze
   EMBED_PHASE_NAME = '[stripe-identity-react-native] Embed SPM Frameworks'.freeze
 
@@ -115,6 +118,7 @@ module StripeIdentitySPM
       unless package
         raise Pod::Informative, "[#{POD_NAME}] The Stripe Swift package was not added. Call `react_native_post_install` in your Podfile's post_install block"
       end
+      enable_package_trait(package)
 
       targets.each do |pod_target|
         target = project.targets.find { |candidate| candidate.name == pod_target.label }
@@ -242,6 +246,27 @@ module StripeIdentitySPM
 
     def identity_targets(installer)
       installer.pod_targets.select { |target| target.pod_name == POD_NAME }
+    end
+
+    # Written the way Xcode 26.4+ stores it (`traits = ( Identity, );`).
+    # stripe-ios defines no default traits, so the list needs only ours.
+    def enable_package_trait(package)
+      define_package_traits_attribute
+      traits = package.traits || []
+      package.traits = traits + [PACKAGE_TRAIT] unless traits.include?(PACKAGE_TRAIT)
+    end
+
+    # Xcodeproj (as of 1.28) doesn't model package traits and only reads and
+    # writes the attributes a class declares. stripe-react-native's helper
+    # declares the same attribute, so either helper may have done it already.
+    def define_package_traits_attribute
+      klass = Xcodeproj::Project::Object::XCRemoteSwiftPackageReference
+      return if klass.method_defined?(:traits)
+
+      klass.send(:attribute, :traits, Array)
+      %i[@full_attributes @simple_attributes].each do |cache|
+        klass.remove_instance_variable(cache) if klass.instance_variable_defined?(cache)
+      end
     end
 
     def remove_phase(target, phase)
